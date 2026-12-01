@@ -91,6 +91,8 @@ tests/       Pruebas automáticas de la API
 
 ## Documentación
 
+**Entregables en PDF:** [Análisis del problema y requisitos](docs/pdf/Analisis-del-problema.pdf) · [Documento técnico](docs/pdf/Documento-tecnico.pdf)
+
 - [Análisis del problema y requisitos](docs/01-analisis-requisitos.md)
 - [Diseño de la base de datos y diagrama ER](docs/02-base-de-datos.md)
 - [Documento técnico](docs/03-documentacion-tecnica.md)
