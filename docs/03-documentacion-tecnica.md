@@ -161,5 +161,5 @@ gestion-servicios/
 
 | | |
 |---|---|
-| Aplicación publicada | _[https://tu-dominio/…]_ |
+| Aplicación publicada | https://tecnoserv.infinityfreeapp.com (InfinityFree · PHP + MySQL) |
 | Repositorio GitHub | https://github.com/Annnnndy0/gestion-servicios |

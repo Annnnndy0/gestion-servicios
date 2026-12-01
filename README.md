@@ -3,7 +3,8 @@
 **UCATECI** · Programación Web — Proyecto final · Docente: Mariela García
 Equipo: Andrius Delgado (2023-0202) y Jean Carlo García (2020-0091)
 
-Repositorio: https://github.com/Annnnndy0/gestion-servicios
+**Aplicación en línea:** https://tecnoserv.infinityfreeapp.com  
+**Repositorio:** https://github.com/Annnnndy0/gestion-servicios
 
 Aplicación web para una empresa de servicios tecnológicos: registro de clientes, administración de empleados, gestión de solicitudes con estados e historial, y reportes estadísticos.
 
