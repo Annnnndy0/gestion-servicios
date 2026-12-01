@@ -54,7 +54,7 @@ El diseño toma como referencia el estilo de los paneles de analítica minimalis
 |---|---|---|
 | Inicio de sesión | `login.php` | Formulario + panel visual con vista previa del producto; accesos de demostración |
 | Registro / recuperación | `registro.php`, `recuperar.php` | Alta de clientes y restablecimiento de contraseña |
-| Panel principal (dashboard) | `dashboard.php` | Indicadores, gráfico mensual, dona por estado, solicitudes recientes; contenido distinto por rol |
+| Panel principal (dashboard) | `dashboard.php` | Franja de 4 indicadores, actividad de los últimos 30 días (recibidas y finalizadas, con tendencia vs. 30 días anteriores), desglose por estado/prioridad/servicio, equipo técnico y solicitudes recientes; contenido distinto por rol |
 | Registro y listado de clientes | `clientes.php` | Tabla con búsqueda en vivo, formulario modal, ficha con historial |
 | Registro de empleados | `empleados.php` | Filtro por especialidad y disponibilidad, solicitudes asignadas |
 | Gestión de solicitudes | `solicitudes.php` | Filtros, chips por estado, detalle con asignación, cambio de estado e historial |
@@ -87,9 +87,10 @@ gestion-servicios/
 ├── assets/css/styles.css
 ├── assets/js/           core.js (Fetch, modales, utilidades) · validation.js · charts.js
 │   └── pages/           Lógica de cada pantalla
-├── database/            schema.sql · seed.sql · generar_seed.php
+├── database/            schema.sql · seed.sql · hosting.sql y sus generadores
 ├── python/              generar_reporte.py · requirements.txt
-└── docs/                Documentación
+├── tests/               prueba_api.php (51 verificaciones automáticas)
+└── docs/                Documentación, diagrama ER, capturas y PDF
 ```
 
 ### 9.2 Flujo de una operación
