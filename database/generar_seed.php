@@ -25,12 +25,22 @@ function pick(array $a)
 
 $out = [];
 $out[] = "-- Datos de demostración generados por database/generar_seed.php";
+$out[] = "";
 $out[] = "USE gestion_servicios;";
-$out[] = "SET FOREIGN_KEY_CHECKS = 0;";
-foreach (['historial', 'solicitudes', 'servicios', 'empleados', 'clientes', 'usuarios'] as $t) {
-    $out[] = "TRUNCATE TABLE {$t};";
+$out[] = "";
+// DELETE en orden hijo → padre (en lugar de TRUNCATE) para no tener que
+// desactivar la revisión de claves foráneas.
+$tablas = ['historial', 'solicitudes', 'empleados', 'clientes', 'servicios', 'usuarios'];
+$out[] = "-- Eliminar datos respetando las relaciones entre tablas";
+foreach ($tablas as $t) {
+    $out[] = "DELETE FROM {$t};";
 }
-$out[] = "SET FOREIGN_KEY_CHECKS = 1;";
+$out[] = "";
+$out[] = "-- Reiniciar los contadores autoincrementales";
+foreach ($tablas as $t) {
+    $out[] = "ALTER TABLE {$t} AUTO_INCREMENT = 1;";
+}
+$out[] = "";
 $out[] = "";
 
 // ---------------------------------------------------------------- usuarios

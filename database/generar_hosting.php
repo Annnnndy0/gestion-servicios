@@ -16,10 +16,12 @@ $quitar = static function (string $sql): string {
 };
 
 $schema = $quitar(file_get_contents(__DIR__ . '/schema.sql'));
-// Las tablas se acaban de crear vacías: los TRUNCATE sobran y fallan en
-// phpMyAdmin cuando fuerza la revisión de claves foráneas.
+// Las tablas se acaban de crear vacías: el borrado previo de datos sobra
+// (y los TRUNCATE de versiones anteriores fallaban en phpMyAdmin).
 $seed = $quitar(file_get_contents(__DIR__ . '/seed.sql'));
-$seed = preg_replace('/^(TRUNCATE TABLE \w+;|SET FOREIGN_KEY_CHECKS = [01];)\s*$\n?/m', '', $seed);
+$seed = preg_replace('/^(TRUNCATE TABLE \w+;|SET FOREIGN_KEY_CHECKS = [01];|DELETE FROM \w+;'
+    . '|ALTER TABLE \w+ AUTO_INCREMENT = 1;|-- Eliminar datos.*|-- Reiniciar los contadores.*)\s*$\n?/m', '', $seed);
+$seed = preg_replace('/\A(--[^\n]*\n)\s+/', "$1\n", $seed);
 
 $out = "-- TecnoServ · Script para hosting (estructura + datos de demostración)\n"
     . "-- Selecciona primero la base de datos creada en el panel del hosting y luego importa este archivo.\n"
