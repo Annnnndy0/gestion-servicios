@@ -19,8 +19,7 @@ $schema = $quitar(file_get_contents(__DIR__ . '/schema.sql'));
 // Las tablas se acaban de crear vacías: los TRUNCATE sobran y fallan en
 // phpMyAdmin cuando fuerza la revisión de claves foráneas.
 $seed = $quitar(file_get_contents(__DIR__ . '/seed.sql'));
-$seed = preg_replace('/^(TRUNCATE TABLE \w+;|SET FOREIGN_KEY_CHECKS = [01];)\s*$
-?/m', '', $seed);
+$seed = preg_replace('/^(TRUNCATE TABLE \w+;|SET FOREIGN_KEY_CHECKS = [01];)\s*$\n?/m', '', $seed);
 
 $out = "-- TecnoServ · Script para hosting (estructura + datos de demostración)\n"
     . "-- Selecciona primero la base de datos creada en el panel del hosting y luego importa este archivo.\n"
