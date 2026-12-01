@@ -235,7 +235,8 @@ const App = (() => {
 
   function resetForm(form) {
     form.reset();
-    $$('input[type=hidden]', form).forEach((i) => { i.value = ''; });
+    // Los ocultos vuelven a su valor del HTML (p. ej. canal="Web"), no a vacío
+    $$('input[type=hidden]', form).forEach((i) => { i.value = i.defaultValue; });
     clearErrors(form);
   }
 
@@ -252,16 +253,19 @@ const App = (() => {
   /** Muestra errores de validación enviados por el servidor. */
   function showErrors(form, errors = {}) {
     let first = null;
+    const sinCampo = [];
     Object.entries(errors).forEach(([name, msg]) => {
       const input = form.querySelector(`[name="${name}"]`);
-      if (!input) return;
-      const field = input.closest('.field');
+      const field = input && input.closest('.field');
+      // Errores de campos ocultos o inexistentes se muestran en el aviso general
+      if (!field) { sinCampo.push(msg); return; }
       field.classList.add('has-error');
       const m = $('.error-msg', field);
       if (m) m.textContent = msg;
       first = first || input;
     });
     if (first) first.focus();
+    return sinCampo;
   }
 
   function formAlert(form, message, type = 'error') {
@@ -282,8 +286,8 @@ const App = (() => {
       if (transform) body = transform(body);
       return await api(url, { method, body });
     } catch (err) {
-      if (err.status === 422) showErrors(form, err.errors);
-      formAlert(form, err.message, 'error');
+      const extra = err.status === 422 ? showErrors(form, err.errors) : [];
+      formAlert(form, [err.message, ...extra].join(' '), 'error');
       return null;
     } finally {
       if (btn) { btn.classList.remove('is-loading'); btn.disabled = false; }

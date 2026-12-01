@@ -131,7 +131,7 @@ gestion-servicios/
 
 ## 10. Pruebas realizadas
 
-27 pruebas funcionales, 12 de seguridad y 3 de diseño responsivo, más un script con 50 verificaciones automáticas de la API (`tests/prueba_api.php`); todas superadas. Detalle en [04-pruebas.md](04-pruebas.md).
+27 pruebas funcionales, 12 de seguridad y 3 de diseño responsivo, más un script con 51 verificaciones automáticas de la API (`tests/prueba_api.php`); todas superadas. Detalle en [04-pruebas.md](04-pruebas.md).
 
 ## 11. Publicación
 

@@ -4,7 +4,7 @@ Entorno: Windows 11 · XAMPP (PHP 8.2.12, MariaDB 10.4.32) · servidor `php -S` 
 
 ## Pruebas automáticas
 
-El script [`tests/prueba_api.php`](../tests/prueba_api.php) ejecuta **50 verificaciones** sobre la API (autenticación, los cinco módulos, permisos por rol y seguridad). Resultado de la última ejecución: **50 correctas, 0 fallidas**.
+El script [`tests/prueba_api.php`](../tests/prueba_api.php) ejecuta **51 verificaciones** sobre la API (autenticación, los cinco módulos, permisos por rol y seguridad). Resultado de la última ejecución: **51 correctas, 0 fallidas**.
 
 ```powershell
 php tests/prueba_api.php

@@ -168,6 +168,8 @@ $r = $admin->api('GET', 'solicitudes.php?estado=Pendiente&prioridad=Urgente');
 check('Filtros por estado y prioridad', !in_array(false, array_map(fn ($s) => $s['estado'] === 'Pendiente' && $s['prioridad'] === 'Urgente', $r['json']['data'] ?? []), true));
 $r = $cli->api('POST', 'solicitudes.php', ['servicio_id' => 2, 'descripcion' => '<script>alert(1)</script> laptop lenta', 'prioridad' => 'Media', 'canal' => 'Llamada', 'cliente_id' => 5]);
 check('Cliente crea solicitud propia (se ignora cliente_id ajeno)', ($r['json']['data']['cliente_id'] ?? 0) === 1 && ($r['json']['data']['canal'] ?? '') === 'Web');
+$r = $cli->api('POST', 'solicitudes.php', ['servicio_id' => 1, 'descripcion' => 'Sin canal: el servidor debe usar Web.', 'prioridad' => 'Baja']);
+check('Cliente crea solicitud sin enviar canal (canal Web)', $r['code'] === 201 && ($r['json']['data']['canal'] ?? '') === 'Web');
 $r = $cli->api('GET', 'solicitudes.php?cliente_id=3');
 check('Cliente solo ve sus solicitudes', !in_array(false, array_map(fn ($s) => (int) $s['cliente_id'] === 1, $r['json']['data'] ?? [false]), true));
 check('Cliente no abre solicitudes ajenas (403)', $cli->api('GET', 'solicitudes.php?id=3')['code'] === 403);

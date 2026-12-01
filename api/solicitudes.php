@@ -44,7 +44,8 @@ function validarSolicitud(array $body, string $rol): array
         'servicio_id' => 'required|int',
         'descripcion' => 'required|min:10|max:1000',
         'prioridad'   => 'required|in:' . implode(',', Solicitud::PRIORIDADES),
-        'canal'       => 'required|in:' . implode(',', Solicitud::CANALES),
+        // El cliente siempre registra por la web: el canal lo fija el servidor.
+        'canal'       => ($rol === Auth::CLIENTE ? '' : 'required|') . 'in:' . implode(',', Solicitud::CANALES),
     ];
     if ($rol !== Auth::CLIENTE) {
         $rules['cliente_id'] = 'required|int';

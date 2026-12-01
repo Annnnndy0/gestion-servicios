@@ -74,7 +74,7 @@ Genera en `reportes/` un informe HTML responsivo con gráficos y dos archivos CS
 php tests/prueba_api.php
 ```
 
-50 verificaciones de la API (módulos, permisos por rol y seguridad). Después vuelve a importar `database/seed.sql` para restaurar los datos de demostración.
+51 verificaciones de la API (módulos, permisos por rol y seguridad). Después vuelve a importar `database/seed.sql` para restaurar los datos de demostración.
 
 ## Estructura
 
