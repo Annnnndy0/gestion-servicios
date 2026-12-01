@@ -24,13 +24,13 @@
 <?php if (!empty($charts)): ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <?php endif; ?>
-<script src="assets/js/core.js"></script>
-<script src="assets/js/validation.js"></script>
+<script src="<?= asset('assets/js/core.js') ?>"></script>
+<script src="<?= asset('assets/js/validation.js') ?>"></script>
 <?php if (!empty($charts)): ?>
-<script src="assets/js/charts.js"></script>
+<script src="<?= asset('assets/js/charts.js') ?>"></script>
 <?php endif; ?>
 <?php foreach ($scripts ?? [] as $s): ?>
-<script src="assets/js/pages/<?= e($s) ?>"></script>
+<script src="<?= asset('assets/js/pages/' . $s) ?>"></script>
 <?php endforeach; ?>
 </body>
 </html>

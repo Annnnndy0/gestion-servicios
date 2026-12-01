@@ -46,8 +46,8 @@
   </aside>
 </div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-<script src="assets/js/core.js"></script>
-<script src="assets/js/validation.js"></script>
-<script src="assets/js/pages/auth.js"></script>
+<script src="<?= asset('assets/js/core.js') ?>"></script>
+<script src="<?= asset('assets/js/validation.js') ?>"></script>
+<script src="<?= asset('assets/js/pages/auth.js') ?>"></script>
 </body>
 </html>

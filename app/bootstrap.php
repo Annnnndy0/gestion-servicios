@@ -31,6 +31,16 @@ function config(string $key): mixed
     return $GLOBALS['config'][$key] ?? null;
 }
 
+/**
+ * URL de un recurso estático con versión (?v=fecha de modificación) para que
+ * el navegador descargue de nuevo el archivo cada vez que cambia.
+ */
+function asset(string $path): string
+{
+    $file = APP_ROOT . '/' . ltrim($path, '/');
+    return e($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
+}
+
 /** Escapa texto para imprimirlo en HTML (prevención de XSS). */
 function e(mixed $value): string
 {
