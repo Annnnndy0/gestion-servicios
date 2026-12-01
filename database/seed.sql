@@ -1,13 +1,23 @@
 -- Datos de demostración generados por database/generar_seed.php
+
 USE gestion_servicios;
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE historial;
-TRUNCATE TABLE solicitudes;
-TRUNCATE TABLE servicios;
-TRUNCATE TABLE empleados;
-TRUNCATE TABLE clientes;
-TRUNCATE TABLE usuarios;
-SET FOREIGN_KEY_CHECKS = 1;
+
+-- Eliminar datos respetando las relaciones entre tablas
+DELETE FROM historial;
+DELETE FROM solicitudes;
+DELETE FROM empleados;
+DELETE FROM clientes;
+DELETE FROM servicios;
+DELETE FROM usuarios;
+
+-- Reiniciar los contadores autoincrementales
+ALTER TABLE historial AUTO_INCREMENT = 1;
+ALTER TABLE solicitudes AUTO_INCREMENT = 1;
+ALTER TABLE empleados AUTO_INCREMENT = 1;
+ALTER TABLE clientes AUTO_INCREMENT = 1;
+ALTER TABLE servicios AUTO_INCREMENT = 1;
+ALTER TABLE usuarios AUTO_INCREMENT = 1;
+
 
 INSERT INTO usuarios (id, nombre, correo, contrasena, rol, creado_en) VALUES
   (1, 'Andrea Salazar', 'admin@tecnoserv.test', '$2y$10$3r7zzCPMC0MWAcYUijTUbujiix5HhnscOarQgWDdMKe.lIf26v0La', 'administrador', DATE_SUB(NOW(), INTERVAL 4800 HOUR)),
