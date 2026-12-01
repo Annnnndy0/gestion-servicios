@@ -141,15 +141,6 @@ CREATE TABLE historial (
 
 -- Datos de demostración generados por database/generar_seed.php
 
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE historial;
-TRUNCATE TABLE solicitudes;
-TRUNCATE TABLE servicios;
-TRUNCATE TABLE empleados;
-TRUNCATE TABLE clientes;
-TRUNCATE TABLE usuarios;
-SET FOREIGN_KEY_CHECKS = 1;
-
 INSERT INTO usuarios (id, nombre, correo, contrasena, rol, creado_en) VALUES
   (1, 'Andrea Salazar', 'admin@tecnoserv.test', '$2y$10$3r7zzCPMC0MWAcYUijTUbujiix5HhnscOarQgWDdMKe.lIf26v0La', 'administrador', DATE_SUB(NOW(), INTERVAL 4800 HOUR)),
   (2, 'Carlos Rivera', 'carlos@tecnoserv.test', '$2y$10$sz5X4x4jY8F.Ugqf0x/zcOFbJcl/Fe4MIiwG9RQWMcQ25VVDflveK', 'empleado', DATE_SUB(NOW(), INTERVAL 4800 HOUR)),
