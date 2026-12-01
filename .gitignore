@@ -1,0 +1,14 @@
+# Credenciales locales / de producción
+config/config.local.php
+.env
+
+# Salidas generadas
+reportes/
+__pycache__/
+*.log
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

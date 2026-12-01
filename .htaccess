@@ -1,0 +1,6 @@
+# Seguridad básica en Apache (XAMPP / hosting)
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "\.(sql|md|py|ini|log|example\.php)$">
+  Require all denied
+</FilesMatch>
