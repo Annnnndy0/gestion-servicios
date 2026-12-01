@@ -162,4 +162,4 @@ gestion-servicios/
 | | |
 |---|---|
 | Aplicación publicada | _[https://tu-dominio/…]_ |
-| Repositorio GitHub | _[https://github.com/usuario/gestion-servicios]_ |
+| Repositorio GitHub | https://github.com/Annnnndy0/gestion-servicios |
